@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Chotto Queen Baby 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: linear-gradient(to bottom, #0a0e27 0%, #1a1335 50%, #2d1b4e 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            z-index: 10;
+            pointer-events: all;
+        }
+
+        .shooting-star::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, white, transparent);
+            transform: translateX(-100px);
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b9d, #ffc371, #ff6b9d);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .header .subtitle {
+            font-size: 1.5em;
+            color: #ffc8dd;
+            font-style: italic;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .love-message {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            animation: fadeIn 2s ease;
+            box-shadow: 0 8px 32px rgba(255, 107, 157, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .love-message p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #ffe5ec;
+        }
+
+        .love-message .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 30px;
+            font-size: 1.2em;
+            color: #ffc8dd;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: floatUp 6s infinite ease-in;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .love-counter {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 107, 157, 0.1);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .love-counter h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #ff6b9d;
+        }
+
+        .counter-display {
+            font-size: 4em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b9d, #ffc371);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .catch-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 107, 157, 0.9);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            animation: slideInRight 1s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(200px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .love-reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease;
+            animation-fill-mode: both;
+        }
+
+        .reason-card:nth-child(1) { animation-delay: 0.2s; }
+        .reason-card:nth-child(2) { animation-delay: 0.4s; }
+        .reason-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .reason-card .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .reason-card h3 {
+            color: #ff6b9d;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .reason-card p {
+            color: #ffe5ec;
+            line-height: 1.6;
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(255, 107, 157, 0.9);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5em;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
+        }
+
+        .caught-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 107, 157, 0.95);
+            padding: 30px 50px;
+            border-radius: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.6);
+            animation: popIn 0.5s ease;
+            pointer-events: none;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            font-size: 1.2em;
+            color: #ffc8dd;
+        }
+    </style>
+</head>
+<body>
+    <div id="starfield"></div>
+    <div class="floating-hearts"></div>
+    
+    <div class="catch-counter">
+        ⭐ Stars Caught: <span id="starCount">0</span>
+    </div>
+
+    <div class="music-control" id="musicToggle">
+        🎵
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="header">
+            <h1>For My Chotto Queen Baby</h1>
+            <p class="subtitle">Antara Labiba Risa ✨</p>
+        </div>
+
+        <div class="love-counter">
+            <h2>We've Been Together For</h2>
+            <div class="counter-display">10 Beautiful Years 💕</div>
+            <p style="margin-top: 20px; font-size: 1.2em; color: #ffe5ec;">
+                And I fall in love with you more every single day
+            </p>
+        </div>
+
+        <div class="love-message">
+            <p>My Dearest Antara,</p>
+            <p>
+                Ten years ago, my life changed forever when you became mine. Every day with you feels like a beautiful dream that I never want to wake up from. You are my sunrise and my moonlight, my laughter and my peace.
+            </p>
+            <p>
+                I created this little universe of stars just for you, because that's what you are to me – my entire universe. Each twinkling star represents a moment I've fallen in love with you all over again. Try to catch the shooting stars, my love, and discover the little surprises I've hidden for you. ✨
+            </p>
+            <p>
+                There's no special occasion today, just my heart overflowing with love for you. I wanted to remind you that you are cherished, adored, and loved beyond measure.
+            </p>
+            <div class="signature">
+                Forever yours,<br>
+                Rakibul Haque 💖
+            </div>
+        </div>
+
+        <div class="love-reasons">
+            <div class="reason-card">
+                <div class="icon">😊</div>
+                <h3>Your Smile</h3>
+                <p>Your smile lights up my entire world. It's the first thing I think about when I wake up and the last thing I want to see before I sleep. It's my favorite view in the whole universe.</p>
+            </div>
+            <div class="reason-card">
+                <div class="icon">👁️</div>
+                <h3>Your Eyes</h3>
+                <p>When I look into your eyes, I see my home, my future, and all the love I could ever need. They hold galaxies of emotions that I could get lost in forever.</p>
+            </div>
+            <div class="reason-card">
+                <div class="icon">🥰</div>
+                <h3>Your Playful Love</h3>
+                <p>The way you playfully beat me and bite me – it's the cutest thing ever! Those little moments of playfulness remind me that love is meant to be fun, sweet, and filled with laughter.</p>
+            </div>
+        </div>
+
+        <div class="love-message">
+            <p style="text-align: center; font-size: 1.4em;">
+                "In a sky full of stars, you're the one I've been wishing on for 10 years. And my wish keeps coming true every single day." 🌟
+            </p>
+        </div>
+
+        <div class="footer">
+            Made with infinite love for my Chotto Queen Baby 👑💕<br>
+            <small style="opacity: 0.7;">Catch all the shooting stars to unlock a special message! ✨</small>
+        </div>
+    </div>
+
+    <script>
+        // Background Music
+        const music = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let isMusicPlaying = false;
+
+        musicToggle.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                music.pause();
+                musicToggle.textContent = '🎵';
+                isMusicPlaying = false;
+            } else {
+                music.play();
+                musicToggle.textContent = '🎶';
+                isMusicPlaying = true;
+            }
+        });
+
+        // Create starfield
+        const starfield = document.getElementById('starfield');
+        for (let i = 0; i < 200; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starfield.appendChild(star);
+        }
+
+        // Floating hearts
+        const heartsContainer = document.querySelector('.floating-hearts');
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['💕', '💖', '💗', '💝', '💞'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.bottom = '-50px';
+            heart.style.animationDelay = '0s';
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }, 3000);
+
+        // Shooting stars with messages
+        const messages = [
+            "I love you more than all the stars in the sky! 🌟",
+            "You make every day magical! ✨",
+            "My heart belongs to you forever! 💕",
+            "You're my dream come true! 💫",
+            "Thank you for 10 amazing years! 🎉",
+            "You're my everything, Chotto Queen Baby! 👑",
+            "Every moment with you is precious! 💎",
+            "You complete me in every way! 🧩",
+            "I'm so lucky to call you mine! 🍀",
+            "Forever isn't long enough with you! ⏰"
+        ];
+
+        let starsCaught = 0;
+        const starCountDisplay = document.getElementById('starCount');
+
+        function createShootingStar() {
+            const shootingStar = document.createElement('div');
+            shootingStar.className = 'shooting-star';
+            
+            const startX = Math.random() * window.innerWidth;
+            const startY = Math.random() * (window.innerHeight / 2);
+            
+            shootingStar.style.left = startX + 'px';
+            shootingStar.style.top = startY + 'px';
+            
+            document.body.appendChild(shootingStar);
+            
+            let angle = Math.random() * 60 - 30;
+            let speed = 3 + Math.random() * 2;
+            let x = startX;
+            let y = startY;
+            
+            const animate = () => {
+                x += speed * Math.cos(angle * Math.PI / 180);
+                y += speed * Math.sin(angle * Math.PI / 180);
+                
+                shootingStar.style.left = x + 'px';
+                shootingStar.style.top = y + 'px';
+                shootingStar.style.transform = `rotate(${angle}deg)`;
+                
+                if (x < -100 || x > window.innerWidth + 100 || y < -100 || y > window.innerHeight + 100) {
+                    shootingStar.remove();
+                } else {
+                    requestAnimationFrame(animate);
+                }
+            };
+            
+            animate();
+            
+            shootingStar.addEventListener('click', (e) => {
+                e.stopPropagation();
+                starsCaught++;
+                starCountDisplay.textContent = starsCaught;
+                
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'caught-message';
+                messageDiv.textContent = messages[Math.floor(Math.random() * messages.length)];
+                document.body.appendChild(messageDiv);
+                
+                setTimeout(() => messageDiv.remove(), 2000);
+                
+                shootingStar.remove();
+                
+                if (starsCaught === 10) {
+                    setTimeout(() => {
+                        const specialMessage = document.createElement('div');
+                        specialMessage.className = 'caught-message';
+                        specialMessage.style.fontSize = '1.8em';
+                        specialMessage.style.padding = '40px 60px';
+                        specialMessage.innerHTML = '🎉 You caught them all! 🎉<br><br>Just like how you caught my heart 10 years ago and never let go! 💕<br><br>I love you endlessly, my Chotto Queen Baby! 👑✨';
+                        document.body.appendChild(specialMessage);
+                        
+                        setTimeout(() => specialMessage.remove(), 5000);
+                    }, 500);
+                }
+            });
+        }
+
+        setInterval(createShootingStar, 3000);
+        
+        // Initial shooting stars
+        for (let i = 0; i < 3; i++) {
+            setTimeout(createShootingStar, i * 1000);
+        }
+    </script>
+</body>
+</html>
